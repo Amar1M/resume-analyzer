@@ -1,0 +1,10 @@
+[
+  {"title": "Python Developer (Fresher)", "company": "TechNova Solutions", "required": ["python", "sql", "flask", "git", "mysql"]},
+  {"title": "Frontend Developer Intern", "company": "PixelWorks Studio", "required": ["html", "css", "javascript", "react", "git"]},
+  {"title": "Full Stack Developer (Entry Level)", "company": "CloudEdge Systems", "required": ["python", "javascript", "react", "sql", "git", "docker"]},
+  {"title": "Data Analyst Trainee", "company": "InsightQ Analytics", "required": ["python", "sql", "pandas", "data analysis", "power bi"]},
+  {"title": "Machine Learning Engineer (Junior)", "company": "NeuraLabs AI", "required": ["python", "machine learning", "scikit-learn", "pandas", "numpy"]},
+  {"title": "Backend Developer Intern", "company": "Streamline Tech", "required": ["python", "django", "mysql", "git", "linux"]},
+  {"title": "DevOps Intern", "company": "ShipFast Cloud", "required": ["linux", "docker", "kubernetes", "git", "aws"]},
+  {"title": "Web Support Engineer", "company": "ServeFirst Solutions", "required": ["html", "css", "javascript", "mysql", "communication"]}
+]

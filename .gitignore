@@ -1,0 +1,11 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Uploaded resumes (user data)
+uploads/
+
+# Editor
+.vscode/
+.idea/

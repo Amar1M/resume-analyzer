@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block title %}Resume Analyzer – Upload{% endblock %}
+
+{% block content %}
+<section class="hero">
+  <h1>Upload your resume.<br>Get an instant AI-powered review.</h1>
+  <p>Score your resume, discover missing skills, and see which jobs match
+     your profile — running fully offline on your Linux machine.</p>
+</section>
+
+{% with messages = get_flashed_messages() %}
+  {% for m in messages %}
+    <div class="flash">⚠️ {{ m }}</div>
+  {% endfor %}
+{% endwith %}
+
+<section class="card upload-card">
+  <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
+    <div class="file-row">
+      <label class="btn btn-outline" for="resume">📄 Choose file (PDF / DOCX / TXT)</label>
+      <input type="file" id="resume" name="resume" accept=".pdf,.docx,.txt" required>
+      <span id="file-name" class="file-name">No file selected</span>
+    </div>
+    <button class="btn" type="submit">Analyze Resume →</button>
+    <p class="hint">Max size 5 MB. Try the bundled sample: <code>samples/sample_resume.txt</code></p>
+  </form>
+</section>
+
+<section class="steps">
+  <div class="step">
+    <span class="step-num">1</span>
+    <h3>Parse</h3>
+    <p>Text is extracted from your PDF/DOCX using Python parsing libraries.</p>
+  </div>
+  <div class="step">
+    <span class="step-num">2</span>
+    <h3>Analyze</h3>
+    <p>A rule-based NLP engine checks skills, sections, formatting and keywords.</p>
+  </div>
+  <div class="step">
+    <span class="step-num">3</span>
+    <h3>Match</h3>
+    <p>Your profile is ranked against job listings by skill-match percentage.</p>
+  </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script>
+  const input = document.getElementById('resume');
+  input.addEventListener('change', () => {
+    document.getElementById('file-name').textContent =
+      input.files.length ? input.files[0].name : 'No file selected';
+  });
+</script>
+{% endblock %}

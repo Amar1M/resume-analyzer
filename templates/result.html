@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block title %}Report – Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="report-head">
+  <div>
+    <h1>Analysis Report</h1>
+    <p class="muted">File: {{ r.filename }} • {{ r.word_count }} words</p>
+  </div>
+  <a class="btn btn-outline" href="{{ url_for('home') }}">← Analyze another</a>
+</div>
+
+<!-- ================= SCORE ================= -->
+<section class="card score-card">
+  <div class="gauge" style="background: conic-gradient({% if r.score >= 60 %}#059669{% elif r.score >= 40 %}#d97706{% else %}#dc2626{% endif %} {{ r.score * 3.6 }}deg, #e5e7eb 0deg);">
+    <div class="gauge-inner">
+      <strong>{{ r.score }}</strong><span>/ 100</span>
+    </div>
+  </div>
+  <div class="score-side">
+    <h2>Verdict: <span class="verdict">{{ r.verdict }}</span></h2>
+    <ul class="checks">
+      <li class="{{ 'pass' if r.checks.email else 'fail' }}">{{ '✔' if r.checks.email else '✘' }} Email address</li>
+      <li class="{{ 'pass' if r.checks.phone else 'fail' }}">{{ '✔' if r.checks.phone else '✘' }} Phone number</li>
+      <li class="{{ 'pass' if r.checks.education else 'fail' }}">{{ '✔' if r.checks.education else '✘' }} Education section</li>
+      <li class="{{ 'pass' if r.checks.experience else 'fail' }}">{{ '✔' if r.checks.experience else '✘' }} Experience section</li>
+      <li class="{{ 'pass' if r.checks.projects else 'fail' }}">{{ '✔' if r.checks.projects else '✘' }} Projects section</li>
+      <li class="{{ 'pass' if r.checks.skills else 'fail' }}">{{ '✔' if r.checks.skills else '✘' }} Skills section</li>
+      <li class="{{ 'pass' if r.checks.linkedin else 'fail' }}">{{ '✔' if r.checks.linkedin else '✘' }} LinkedIn link</li>
+      <li class="{{ 'pass' if r.checks.github else 'fail' }}">{{ '✔' if r.checks.github else '✘' }} GitHub link</li>
+      <li class="{{ 'pass' if r.checks.bullets else 'fail' }}">{{ '✔' if r.checks.bullets else '✘' }} Bullet formatting</li>
+      <li class="{{ 'pass' if r.checks.quantified else 'fail' }}">{{ '✔' if r.checks.quantified else '✘' }} Quantified achievements</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ================= SKILLS ================= -->
+<section class="card">
+  <h2>🧩 Skills Detected ({{ r.found_skills | length }})</h2>
+  {% for cat, skills in r.skill_categories.items() %}
+    {% if skills %}
+      <h3 class="cat">{{ cat }}</h3>
+      <div class="chips">
+        {% for s in skills %}<span class="chip chip-good">{{ s }}</span>{% endfor %}
+      </div>
+    {% endif %}
+  {% endfor %}
+
+  <h3 class="cat">💡 Suggested to add (if you know them)</h3>
+  <div class="chips">
+    {% for s in r.missing_skills[:12] %}<span class="chip chip-miss">{{ s }}</span>{% endfor %}
+  </div>
+</section>
+
+<!-- ================= SUGGESTIONS ================= -->
+<section class="card">
+  <h2>🛠️ Improvement Suggestions</h2>
+  {% if r.suggestions %}
+    <ul class="tips">
+      {% for tip in r.suggestions %}<li>{{ tip }}</li>{% endfor %}
+    </ul>
+  {% else %}
+    <p>🎉 Great resume! No critical issues found.</p>
+  {% endif %}
+</section>
+
+<!-- ================= JOB MATCHES ================= -->
+<section class="card">
+  <h2>💼 Matching Jobs (sample dataset)</h2>
+  <table class="jobs">
+    <tr><th>Role</th><th>Company</th><th>Match</th><th>Missing skills</th></tr>
+    {% for job in r.jobs %}
+    <tr>
+      <td><strong>{{ job.title }}</strong></td>
+      <td>{{ job.company }}</td>
+      <td><span class="match {{ 'high' if job.match >= 70 else ('mid' if job.match >= 40 else 'low') }}">{{ job.match }}%</span></td>
+      <td class="muted">{{ job.missing | join(', ') if job.missing else '—' }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+</section>
+{% endblock %}

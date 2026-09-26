@@ -1,0 +1,38 @@
+RAHUL SHARMA
+Bengaluru, Karnataka | rahul.sharma@example.com | github.com/rahuls | linkedin.com/in/rahuls
+
+CAREER OBJECTIVE
+MCA final-year student passionate about building reliable web applications and
+data-driven products, seeking a software developer role where I can apply my
+Python and SQL skills.
+
+EDUCATION
+Master of Computer Applications (MCA), XYZ University, Bengaluru - CGPA 8.4 (2024-2026)
+Bachelor of Computer Applications (BCA), ABC College, Bengaluru - 78% (2021-2024)
+
+TECHNICAL SKILLS
+Languages: Python, Java, SQL, HTML, CSS
+Frameworks: Flask, Bootstrap
+Databases: MySQL
+Tools: Git, GitHub, Linux
+
+PROJECTS
+- Resume Analyzer Web App - Built a Flask application that parses resumes and
+  scores them automatically, reducing manual review time by 60%.
+- Student Attendance System - Developed a MySQL-backed desktop application used
+  by 3 faculty members, automating the manual attendance register.
+- Portfolio Website - Designed and deployed a personal portfolio website using
+  HTML, CSS and Bootstrap with 100/100 Lighthouse accessibility score.
+
+EXPERIENCE
+Web Development Intern, StartUp Labs, Bengaluru (Jun 2025 - Aug 2025)
+- Implemented 10+ responsive web pages from Figma designs.
+- Fixed 25+ UI bugs, improving average page load time by 30%.
+- Collaborated with a 4-member team using Git and daily stand-up meetings.
+
+ACHIEVEMENTS
+- Finalist, Smart India Hackathon 2025 (college round).
+- Solved 150+ problems on LeetCode and HackerRank.
+
+HOBBIES
+Chess, technical blogging, open-source contribution.
