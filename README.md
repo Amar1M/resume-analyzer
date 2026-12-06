@@ -1,33 +1,33 @@
-# 🎯 Resume Analyzer — MCA Final Year Project (Starter Kit)
+#  Resume Analyzer — MCA Final Year Project (Starter Kit)
 
 An **AI-powered Resume Analyzer & Job Matcher** web application.
 Upload a resume → get an instant score, missing-skill gaps, improvement
 suggestions, and a ranked list of matching jobs — **100% offline, on your Linux machine.**
 
-> ✅ Tested and working on Linux (Python 3.13). No API keys, no internet needed at runtime.
+> Tested and working on Linux (Python 3.13). No API keys, no internet needed at runtime.
 
 ---
 
-## ✨ Features (v1.0)
+##  Features (v1.0)
 
 | Module | What it does |
 |---|---|
-| 📄 Multi-format Parser | Extracts text from **PDF, DOCX and TXT** resumes |
-| 🧩 Skill Extractor | Detects 60+ skills across 6 categories (word-boundary matching, so `c` ≠ `c++`) |
-| 🧮 Resume Scorer | Rule-based score out of 100 (skills, sections, contact, formatting, action verbs, quantified results) |
-| 💡 Suggestion Engine | Auto-generated improvement tips for every weakness found |
-| 💼 Job Matcher | Ranks jobs by **skill-match %** and shows exactly which skills are missing |
-| 🛡️ Validation | File-type allow-list, 5 MB size limit, friendly flash messages |
+| Multi-format Parser | Extracts text from **PDF, DOCX and TXT** resumes |
+| Skill Extractor | Detects 60+ skills across 6 categories (word-boundary matching, so `c` ≠ `c++`) |
+| Resume Scorer | Rule-based score out of 100 (skills, sections, contact, formatting, action verbs, quantified results) |
+| Suggestion Engine | Auto-generated improvement tips for every weakness found |
+| Job Matcher | Ranks jobs by **skill-match %** and shows exactly which skills are missing |
+|  Validation | File-type allow-list, 5 MB size limit, friendly flash messages |
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 - **Backend:** Python 3 + Flask
 - **Parsing:** `pypdf` (PDF), `python-docx` (DOCX)
 - **NLP:** Regex-based rule engine (upgrade path: spaCy / ML model)
 - **Frontend:** Jinja2 templates + vanilla CSS (fully offline, no CDNs)
-- **OS:** Developed & tested on **Linux** 🐧
+- **OS:** Developed & tested on **Linux** 
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 resume-analyzer/
@@ -46,7 +46,7 @@ resume-analyzer/
 
 ---
 
-## 🐧 Setup on Linux
+## Setup on Linux
 
 ### Ubuntu / Debian / Linux Mint / Kali
 
@@ -67,7 +67,7 @@ sudo dnf install -y python3 python3-pip
 sudo pacman -S python python-pip
 ```
 
-## ▶️ Run (2 ways)
+##  Run (2 ways)
 
 ### Way 1 — one command
 
@@ -96,7 +96,7 @@ you should get a report with score, skill chips and job matches.
 
 ---
 
-## 🧮 How the Score Works (100 points)
+##  How the Score Works (100 points)
 
 | Criteria | Marks | Checks |
 |---|---|---|
@@ -111,13 +111,13 @@ you should get a report with score, skill chips and job matches.
 
 Verdicts: **80+ Excellent · 60–79 Good · 40–59 Needs Improvement · <40 Weak**
 
-## 🔧 Easy Customizations (good for demos/viva)
+## Easy Customizations (good for demos/viva)
 
 - **Add skills:** edit `analyzer/skills.py` — nothing else to change.
 - **Add jobs:** edit `analyzer/jobs.json` (title, company, required skills).
 - **Change marks:** weights are at the top of `analyzer/scorer.py`.
 
-## 🚀 Upgrade Roadmap (say this in your viva!)
+##  Upgrade Roadmap (say this in your viva!)
 
 1. **User accounts + MySQL/PostgreSQL** — store users, resumes, scores (use SQLAlchemy).
 2. **Real ML matching** — TF-IDF / sentence-transformers embeddings instead of keyword overlap.
@@ -126,7 +126,7 @@ Verdicts: **80+ Excellent · 60–79 Good · 40–59 Needs Improvement · <40 We
 5. **LLM-powered feedback** — send parsed text to an LLM API for human-like review.
 6. **Deployment** — `gunicorn` + Nginx on a ₹300/month VPS, or Render/Railway free tier.
 
-## 🩺 Troubleshooting (Linux)
+##  Troubleshooting (Linux)
 
 | Problem | Fix |
 |---|---|
@@ -135,13 +135,3 @@ Verdicts: **80+ Excellent · 60–79 Good · 40–59 Needs Improvement · <40 We
 | Port 5000 already in use | `sudo lsof -i :5000` then `kill <PID>`, or change the port in `app.py` |
 | "No readable text found" | Your PDF is a scanned image — needs OCR (roadmap item 3) |
 
-## 🎤 Viva Quick Answers
-
-- **Why Flask over Django?** Lightweight, minimal boilerplate — easier to explain every line; Django fits if you need built-in admin/auth.
-- **Why rule-based scoring first?** Deterministic, explainable and offline; ML/LLM is layered on top in v2 — shows you understand both approaches.
-- **How is text extracted?** `pypdf` walks PDF pages; `python-docx` reads paragraphs *and* tables of DOCX.
-- **How does matching avoid false positives?** Word-boundary regex with `+#` guards, so `c` won't match `basic` and `java` won't match `javascript`.
-
----
-
-*Made for an MCA final-year submission — build, demo, and explain it with confidence!* 🎓
