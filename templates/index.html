@@ -1,56 +1,32 @@
 {% extends "base.html" %}
-{% block title %}Resume Analyzer – Upload{% endblock %}
-
+{% block title %}Resume Studio — Make your next move{% endblock %}
 {% block content %}
-<section class="hero">
-  <h1>Upload your resume.<br>Get an instant AI-powered review.</h1>
-  <p>Score your resume, discover missing skills, and see which jobs match
-     your profile — running fully offline on your Linux machine.</p>
+<section class="hero-grid">
+  <div class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> YOUR CAREER, CLEARER</div>
+    <h1>A sharper resume<br>starts <em>with insight.</em></h1>
+    <p class="hero-lede">Get a practical resume health check, surface skills you already have, and see which sample roles align with your experience.</p>
+    <div class="hero-proof"><span class="proof-icon">✳</span><span>Private, offline-friendly analysis</span><span class="proof-sep">·</span><span>No account needed</span></div>
+  </div>
+  <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="spark spark-a">✦</div><div class="spark spark-b">✳</div><div class="resume-sheet"><div class="sheet-top"><span class="sheet-avatar">AM</span><span class="sheet-lines"><i></i><i></i></span><b>PROFILE</b></div><div class="sheet-rule"></div><small>EXPERIENCE</small><div class="sheet-line long"></div><div class="sheet-line medium"></div><div class="sheet-line short"></div><small>SKILLS</small><div class="sheet-pills"><i></i><i></i><i></i></div><div class="sheet-score"><span>RESUME HEALTH</span><strong>82</strong><b>GOOD</b></div></div><div class="float-badge">✓ Ready to improve</div></div>
 </section>
-
-{% with messages = get_flashed_messages() %}
-  {% for m in messages %}
-    <div class="flash">⚠️ {{ m }}</div>
-  {% endfor %}
-{% endwith %}
-
-<section class="card upload-card">
-  <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data">
-    <div class="file-row">
-      <label class="btn btn-outline" for="resume">📄 Choose file (PDF / DOCX / TXT)</label>
-      <input type="file" id="resume" name="resume" accept=".pdf,.docx,.txt" required>
-      <span id="file-name" class="file-name">No file selected</span>
-    </div>
-    <button class="btn" type="submit">Analyze Resume →</button>
-    <p class="hint">Max size 5 MB. Try the bundled sample: <code>samples/sample_resume.txt</code></p>
+{% with messages = get_flashed_messages() %}{% for m in messages %}<div class="flash"><span>!</span>{{ m }}</div>{% endfor %}{% endwith %}
+<section class="upload-panel" id="upload">
+  <div class="panel-heading"><div><div class="eyebrow">START YOUR REVIEW</div><h2>Tailor your resume to a role</h2><p>Upload your resume, then optionally paste the company’s job description for a focused match and tailored draft.</p></div><div class="step-pill"><span>01</span> UPLOAD</div></div>
+  <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data" id="upload-form">
+    <label class="dropzone" for="resume" id="dropzone"><span class="upload-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5M5 15v4h14v-4"/></svg></span><span class="drop-title" id="file-name">Choose a file or drag it here</span><span class="drop-sub">PDF, DOCX, TXT <span>·</span> up to 5 MB</span><input type="file" id="resume" name="resume" accept=".pdf,.docx,.txt" required></label>
+    <label class="jd-label" for="job_description">TARGET JOB DESCRIPTION <span>OPTIONAL</span></label><textarea id="job_description" name="job_description" class="jd-input" maxlength="12000" placeholder="Paste the job description here to see matching skills, gaps, and a tailored resume draft…"></textarea><div class="jd-hint">Up to 12,000 characters · We’ll only use skills and experience already present in your resume.</div>
+    <div class="submit-row"><p><span class="lock-icon">⌑</span> Your resume is processed locally and isn’t stored as a profile.</p><button class="btn" type="submit">Analyze & tailor <span>→</span></button></div>
   </form>
 </section>
-
-<section class="steps">
-  <div class="step">
-    <span class="step-num">1</span>
-    <h3>Parse</h3>
-    <p>Text is extracted from your PDF/DOCX using Python parsing libraries.</p>
-  </div>
-  <div class="step">
-    <span class="step-num">2</span>
-    <h3>Analyze</h3>
-    <p>A rule-based NLP engine checks skills, sections, formatting and keywords.</p>
-  </div>
-  <div class="step">
-    <span class="step-num">3</span>
-    <h3>Match</h3>
-    <p>Your profile is ranked against job listings by skill-match percentage.</p>
-  </div>
+<section class="how-section"><div class="section-head"><div><div class="eyebrow">A SIMPLE THREE-STEP CHECK</div><h2>Useful feedback, without the guesswork.</h2></div><span class="section-note">BUILT FOR YOUR NEXT APPLICATION</span></div>
+  <div class="how-grid"><article class="how-card"><span class="how-num">01</span><div class="how-icon">↗</div><h3>Read</h3><p>Resume text is extracted from common document formats.</p></article><article class="how-card"><span class="how-num">02</span><div class="how-icon">◎</div><h3>Review</h3><p>Structure, skills, contact details, and impact signals are checked.</p></article><article class="how-card"><span class="how-num">03</span><div class="how-icon">⌁</div><h3>Explore</h3><p>See practical fixes and matches against the included sample roles.</p></article></div>
+  <p class="disclaimer">This tool uses transparent, rule-based checks—not a trained AI model. Treat its score and sample job matches as guidance, not a hiring decision.</p>
 </section>
 {% endblock %}
-
-{% block scripts %}
-<script>
-  const input = document.getElementById('resume');
-  input.addEventListener('change', () => {
-    document.getElementById('file-name').textContent =
-      input.files.length ? input.files[0].name : 'No file selected';
-  });
-</script>
-{% endblock %}
+{% block scripts %}<script>
+const input=document.getElementById('resume'), nameEl=document.getElementById('file-name'), zone=document.getElementById('dropzone');
+input.addEventListener('change',()=>{nameEl.textContent=input.files.length?input.files[0].name:'Choose a file or drag it here';zone.classList.toggle('has-file',!!input.files.length)});
+['dragenter','dragover'].forEach(e=>zone.addEventListener(e,event=>{event.preventDefault();zone.classList.add('dragging')}));
+['dragleave','drop'].forEach(e=>zone.addEventListener(e,event=>{event.preventDefault();zone.classList.remove('dragging')}));
+zone.addEventListener('drop',event=>{if(event.dataTransfer.files.length){input.files=event.dataTransfer.files;input.dispatchEvent(new Event('change'))}});
+</script>{% endblock %}

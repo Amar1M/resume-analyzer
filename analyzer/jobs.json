@@ -1,10 +1,14 @@
 [
-  {"title": "Python Developer (Fresher)", "company": "TechNova Solutions", "required": ["python", "sql", "flask", "git", "mysql"]},
-  {"title": "Frontend Developer Intern", "company": "PixelWorks Studio", "required": ["html", "css", "javascript", "react", "git"]},
-  {"title": "Full Stack Developer (Entry Level)", "company": "CloudEdge Systems", "required": ["python", "javascript", "react", "sql", "git", "docker"]},
-  {"title": "Data Analyst Trainee", "company": "InsightQ Analytics", "required": ["python", "sql", "pandas", "data analysis", "power bi"]},
-  {"title": "Machine Learning Engineer (Junior)", "company": "NeuraLabs AI", "required": ["python", "machine learning", "scikit-learn", "pandas", "numpy"]},
-  {"title": "Backend Developer Intern", "company": "Streamline Tech", "required": ["python", "django", "mysql", "git", "linux"]},
-  {"title": "DevOps Intern", "company": "ShipFast Cloud", "required": ["linux", "docker", "kubernetes", "git", "aws"]},
-  {"title": "Web Support Engineer", "company": "ServeFirst Solutions", "required": ["html", "css", "javascript", "mysql", "communication"]}
+  {"title":"Python Developer · Entry level","company":"Illustrative role","required":["python","sql","flask","git","mysql"]},
+  {"title":"Frontend Developer · Junior","company":"Illustrative role","required":["html","css","javascript","react","git"]},
+  {"title":"Full-Stack Developer · Junior","company":"Illustrative role","required":["python","javascript","react","sql","git","docker"]},
+  {"title":"Data Analyst · Graduate","company":"Illustrative role","required":["python","sql","pandas","data analysis","power bi"]},
+  {"title":"Machine Learning Associate","company":"Illustrative role","required":["python","machine learning","scikit-learn","pandas","numpy"]},
+  {"title":"Backend Developer · Junior","company":"Illustrative role","required":["python","django","mysql","git","linux"]},
+  {"title":"Cloud / DevOps Associate","company":"Illustrative role","required":["linux","docker","kubernetes","git","aws"]},
+  {"title":"Web Application Support","company":"Illustrative role","required":["html","css","javascript","mysql","communication"]},
+  {"title":"Java Application Developer","company":"Illustrative role","required":["java","spring boot","sql","git","mysql"]},
+  {"title":"UI Developer · Graduate","company":"Illustrative role","required":["html","css","javascript","bootstrap","communication"]},
+  {"title":"Data Visualization Analyst","company":"Illustrative role","required":["sql","power bi","tableau","data analysis","communication"]},
+  {"title":"QA Automation Trainee","company":"Illustrative role","required":["python","java","javascript","git","linux"]}
 ]

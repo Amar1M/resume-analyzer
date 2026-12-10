@@ -114,8 +114,8 @@ def match_jobs(found_skills: list, top: int = 6) -> list:
     return results[:top]
 
 
-def analyze_resume(text: str) -> dict:
-    """Main entry point: raw resume text -> full analysis report (dict)."""
+def analyze_resume(text: str, job_description: str = "") -> dict:
+    """Analyze resume text and optionally tailor keyword guidance to a job description."""
     text_lower = text.lower()
     word_count = len(re.findall(r"[a-zA-Z]+", text))
 
@@ -170,7 +170,30 @@ def analyze_resume(text: str) -> dict:
         score += 4
     score = min(score, 100)
 
+    # Match the resume against a pasted employer description using known skills.
+    target_skills = _find_skills(job_description) if job_description.strip() else []
+    target_matched = [skill for skill in target_skills if skill in found_set]
+    target_missing = [skill for skill in target_skills if skill not in found_set]
+    target_match = round(100 * len(target_matched) / len(target_skills)) if target_skills else None
+
+    # Build an honest draft shell from source text. It preserves the original
+    # resume verbatim and only promotes skills already found in the source.
+    tailored_resume = ""
+    if job_description.strip():
+        aligned = ", ".join(target_matched) if target_matched else "No matching listed skills detected"
+        tailored_resume = ("TARGET ROLE: Add the exact role title from the job posting\\n\\n"
+            "PROFILE / SUMMARY\\nRewrite this section for the target role using only your real experience and achievements.\\n\\n"
+            f"RELEVANT SKILLS ALREADY IN YOUR RESUME\\n{aligned}\\n\\n"
+            "EXPERIENCE, PROJECTS & EDUCATION\\n"
+            "Keep your original evidence below. Reorder relevant bullets for this role and quantify impact where accurate.\\n\\n"
+            + text.strip())
+
     return {
+        "target_skills": target_skills,
+        "target_matched": target_matched,
+        "target_missing": target_missing,
+        "target_match": target_match,
+        "tailored_resume": tailored_resume,
         "score": score,
         "verdict": _verdict(score),
         "word_count": word_count,

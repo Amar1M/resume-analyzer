@@ -1,26 +1,18 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{% block title %}Resume Analyzer{% endblock %}</title>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8fc">
+  <title>{% block title %}Resume Studio{% endblock %}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
-  <nav class="nav">
-    <div class="container nav-inner">
-      <a class="brand" href="{{ url_for('home') }}">🎯 Resume<span>Analyzer</span></a>
-      <span class="tagline">MCA Final-Year Project</span>
-    </div>
-  </nav>
-
-  <main class="container">
-    {% block content %}{% endblock %}
-  </main>
-
-  <footer class="footer">
-    Built with Flask 🐍 + Linux 🐧 • Resume Analyzer v1.0
-  </footer>
+  <nav class="topbar"><div class="shell nav-inner">
+    <a class="brand" href="{{ url_for('home') }}"><span class="brand-mark">R</span><span>resum<span class="brand-accent">e</span><small>STUDIO</small></span></a>
+    <div class="nav-right"><span class="privacy-dot"></span><span>Private by design</span><span class="nav-divider"></span><span class="local-label">LOCAL ANALYSIS</span></div>
+  </div></nav>
+  <main class="shell">{% block content %}{% endblock %}</main>
+  <footer class="shell footer"><span>Resume Studio</span><span>Rule-based review · Your file stays on this machine</span></footer>
   {% block scripts %}{% endblock %}
 </body>
 </html>

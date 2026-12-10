@@ -1,82 +1,15 @@
 {% extends "base.html" %}
-{% block title %}Report – Resume Analyzer{% endblock %}
-
+{% block title %}Your Resume Review — Resume Studio{% endblock %}
 {% block content %}
-<div class="report-head">
-  <div>
-    <h1>Analysis Report</h1>
-    <p class="muted">File: {{ r.filename }} • {{ r.word_count }} words</p>
-  </div>
-  <a class="btn btn-outline" href="{{ url_for('home') }}">← Analyze another</a>
-</div>
-
-<!-- ================= SCORE ================= -->
-<section class="card score-card">
-  <div class="gauge" style="background: conic-gradient({% if r.score >= 60 %}#059669{% elif r.score >= 40 %}#d97706{% else %}#dc2626{% endif %} {{ r.score * 3.6 }}deg, #e5e7eb 0deg);">
-    <div class="gauge-inner">
-      <strong>{{ r.score }}</strong><span>/ 100</span>
-    </div>
-  </div>
-  <div class="score-side">
-    <h2>Verdict: <span class="verdict">{{ r.verdict }}</span></h2>
-    <ul class="checks">
-      <li class="{{ 'pass' if r.checks.email else 'fail' }}">{{ '✔' if r.checks.email else '✘' }} Email address</li>
-      <li class="{{ 'pass' if r.checks.phone else 'fail' }}">{{ '✔' if r.checks.phone else '✘' }} Phone number</li>
-      <li class="{{ 'pass' if r.checks.education else 'fail' }}">{{ '✔' if r.checks.education else '✘' }} Education section</li>
-      <li class="{{ 'pass' if r.checks.experience else 'fail' }}">{{ '✔' if r.checks.experience else '✘' }} Experience section</li>
-      <li class="{{ 'pass' if r.checks.projects else 'fail' }}">{{ '✔' if r.checks.projects else '✘' }} Projects section</li>
-      <li class="{{ 'pass' if r.checks.skills else 'fail' }}">{{ '✔' if r.checks.skills else '✘' }} Skills section</li>
-      <li class="{{ 'pass' if r.checks.linkedin else 'fail' }}">{{ '✔' if r.checks.linkedin else '✘' }} LinkedIn link</li>
-      <li class="{{ 'pass' if r.checks.github else 'fail' }}">{{ '✔' if r.checks.github else '✘' }} GitHub link</li>
-      <li class="{{ 'pass' if r.checks.bullets else 'fail' }}">{{ '✔' if r.checks.bullets else '✘' }} Bullet formatting</li>
-      <li class="{{ 'pass' if r.checks.quantified else 'fail' }}">{{ '✔' if r.checks.quantified else '✘' }} Quantified achievements</li>
-    </ul>
-  </div>
-</section>
-
-<!-- ================= SKILLS ================= -->
-<section class="card">
-  <h2>🧩 Skills Detected ({{ r.found_skills | length }})</h2>
-  {% for cat, skills in r.skill_categories.items() %}
-    {% if skills %}
-      <h3 class="cat">{{ cat }}</h3>
-      <div class="chips">
-        {% for s in skills %}<span class="chip chip-good">{{ s }}</span>{% endfor %}
-      </div>
-    {% endif %}
-  {% endfor %}
-
-  <h3 class="cat">💡 Suggested to add (if you know them)</h3>
-  <div class="chips">
-    {% for s in r.missing_skills[:12] %}<span class="chip chip-miss">{{ s }}</span>{% endfor %}
-  </div>
-</section>
-
-<!-- ================= SUGGESTIONS ================= -->
-<section class="card">
-  <h2>🛠️ Improvement Suggestions</h2>
-  {% if r.suggestions %}
-    <ul class="tips">
-      {% for tip in r.suggestions %}<li>{{ tip }}</li>{% endfor %}
-    </ul>
-  {% else %}
-    <p>🎉 Great resume! No critical issues found.</p>
-  {% endif %}
-</section>
-
-<!-- ================= JOB MATCHES ================= -->
-<section class="card">
-  <h2>💼 Matching Jobs (sample dataset)</h2>
-  <table class="jobs">
-    <tr><th>Role</th><th>Company</th><th>Match</th><th>Missing skills</th></tr>
-    {% for job in r.jobs %}
-    <tr>
-      <td><strong>{{ job.title }}</strong></td>
-      <td>{{ job.company }}</td>
-      <td><span class="match {{ 'high' if job.match >= 70 else ('mid' if job.match >= 40 else 'low') }}">{{ job.match }}%</span></td>
-      <td class="muted">{{ job.missing | join(', ') if job.missing else '—' }}</td>
-    </tr>
-    {% endfor %}
-  </table>
-</section>
+<div class="report-top"><div><a class="back-link" href="{{ url_for('home') }}">← New review</a><div class="eyebrow report-eyebrow">YOUR RESUME REVIEW</div><h1>Here’s your snapshot.</h1><p class="report-meta">{{ r.filename }} <span>·</span> {{ r.word_count }} words <span>·</span> Local analysis</p></div><div class="report-label"><span class="privacy-dot"></span> PRIVATE REPORT</div></div>
+{% if r.has_job_description %}<section class="target-panel"><div class="target-copy"><div class="eyebrow">JOB DESCRIPTION MATCH</div><h2>Tailored for your target role.</h2><p>Keyword overlap from skills identified in your resume and the posting you supplied.</p><div class="target-stats"><div class="target-match"><strong>{{ r.target_match }}%</strong><span>SKILL MATCH</span></div><div><b>{{ r.target_matched | length }}</b><span>skills matched</span></div><div><b>{{ r.target_missing | length }}</b><span>skills not found</span></div></div><div class="chips target-chips">{% for s in r.target_matched %}<span class="chip">{{ s }}</span>{% else %}<span class="muted">No known skills matched. The job may require terms outside the built-in skill list.</span>{% endfor %}</div>{% if r.target_missing %}<p class="gap-note"><b>Not detected:</b> {{ r.target_missing | join(', ') }}. Only add these if you genuinely have them.</p>{% endif %}</div><div class="draft-card"><div class="draft-head"><div><div class="eyebrow">EDITABLE STARTING DRAFT</div><h3>Tailored resume structure</h3></div><button type="button" class="copy-btn" id="copy-draft">Copy draft</button></div><p class="draft-warning">This preserves your original resume text. It does not invent or rewrite achievements—edit the summary and reorder evidence yourself.</p><textarea id="tailored-draft" readonly>{{ r.tailored_resume }}</textarea></div></section>{% endif %}
+<section class="overview-grid"><article class="score-panel"><div class="score-top"><div><div class="eyebrow">RESUME HEALTH</div><h2>{{ r.verdict }}</h2><p>A helpful starting point—not a hiring decision.</p></div><div class="score-ring" style="--score:{{ r.score * 3.6 }}deg"><div><strong>{{ r.score }}</strong><span>/100</span></div></div></div><div class="score-track"><span style="width:{{ r.score }}%"></span></div><div class="score-foot"><span>Needs work</span><span>Strong foundation</span></div></article>
+<article class="check-panel"><div class="eyebrow">QUICK CHECKLIST</div><h2>Small details matter.</h2><div class="check-grid">{% for label, key in [('Email address','email'),('Phone number','phone'),('Education','education'),('Experience','experience'),('Projects','projects'),('Skills section','skills'),('LinkedIn','linkedin'),('GitHub','github'),('Bullet points','bullets'),('Measured impact','quantified')] %}<div class="check-item {{ 'is-pass' if r.checks[key] else 'is-miss' }}"><span>{{ '✓' if r.checks[key] else '–' }}</span>{{ label }}</div>{% endfor %}</div></article></section>
+<section class="report-section"><div class="section-head"><div><div class="eyebrow">SKILL INVENTORY</div><h2>Your skills at a glance</h2><p>Detected terms based on the resume text.</p></div><span class="count-badge">{{ r.found_skills | length }} found</span></div><div class="skills-layout"><article class="skills-card"><h3>Already in your resume</h3>{% for cat, skills in r.skill_categories.items() %}{% if skills %}<div class="skill-group"><div class="skill-category">{{ cat }}</div><div class="chips">{% for s in skills %}<span class="chip">{{ s }}</span>{% endfor %}</div></div>{% endif %}{% endfor %}{% if not r.found_skills %}<p class="empty-note">No matching terms found in this resume. This depends on the tool’s built-in skill list.</p>{% endif %}</article><article class="skills-card missing-card"><div class="missing-icon">＋</div><h3>Potential skills to highlight</h3><p>Only include these if you genuinely have the experience.</p><div class="chips">{% for s in r.missing_skills[:12] %}<span class="chip chip-missing">{{ s }}</span>{% else %}<span class="muted">No suggestions available.</span>{% endfor %}</div></article></div></section>
+<section class="report-section"><div class="section-head"><div><div class="eyebrow">NEXT BEST STEPS</div><h2>Make your next edit count.</h2><p>Suggestions are generated from the checks above.</p></div><span class="count-badge">{{ r.suggestions | length }} suggestions</span></div><div class="suggestion-list">{% if r.suggestions %}{% for tip in r.suggestions %}<div class="suggestion"><span class="suggestion-mark">↗</span><p>{{ tip }}</p><span class="suggestion-arrow">→</span></div>{% endfor %}{% else %}<div class="success-note">✓ No major issues surfaced in these checks. Keep tailoring your resume to each role.</div>{% endif %}</div></section>
+<section class="report-section jobs-section"><div class="section-head"><div><div class="eyebrow">ROLE EXPLORER</div><h2>Sample job matches</h2><p>Ranked by overlap with the skills detected in your resume.</p></div><span class="sample-tag">SAMPLE DATASET</span></div><div class="job-grid">{% for job in r.jobs %}<article class="job-card"><div class="job-head"><div><span class="job-company">{{ job.company }}</span><h3>{{ job.title }}</h3></div><div class="match-score"><strong>{{ job.match }}%</strong><span>MATCH</span></div></div><div class="job-meter"><span style="width:{{ job.match }}%"></span></div>{% if job.missing %}<div class="job-missing"><span>GAPS</span>{{ job.missing | join(', ') }}</div>{% else %}<div class="job-missing job-good">✓ No listed skill gaps</div>{% endif %}</article>{% endfor %}</div><p class="disclaimer">These are sample roles included with the project, not live vacancies. Matching uses keyword overlap only.</p></section>
+<div class="bottom-cta"><div><span class="bottom-star">✳</span><div><strong>Ready for another pass?</strong><p>Use feedback to refine, then compare again.</p></div></div><a class="btn btn-light" href="{{ url_for('home') }}">Review another resume <span>→</span></a></div>
 {% endblock %}
+{% block scripts %}{% if r.has_job_description %}<script>
+document.getElementById('copy-draft').addEventListener('click',async function(){const area=document.getElementById('tailored-draft');try{await navigator.clipboard.writeText(area.value);this.textContent='Copied!'}catch(e){area.select();document.execCommand('copy');this.textContent='Copied!'}setTimeout(()=>this.textContent='Copy draft',1600)});
+</script>{% endif %}{% endblock %}
